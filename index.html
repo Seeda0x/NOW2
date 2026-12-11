@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0678ff">
+  <meta name="description" content="Explore Amazon Now delivery hubs in Saudi Arabia and inspect the coverage evidence near your location. An independent, evidence-based guide.">
+  <title>Now Nearby · Find Amazon Now near you</title>
+  <link rel="icon" type="image/svg+xml" href="assets/amazon-now.svg">
+  <link rel="stylesheet" href="assets/leaflet.css">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<a class="skip-link" href="#explorer" data-i18n="skip">Skip to the map</a>
+<header class="site-header shell">
+  <a class="brand" href="./" aria-label="Now Nearby home"><img src="assets/amazon-now.svg" alt="Amazon Now" width="48" height="48"><span>now<span class="brand-light"> nearby</span><small data-i18n="independent">An independent guide</small></span></a>
+  <nav class="desktop-nav" aria-label="Main navigation"><a href="#explorer" class="nav-active" data-i18n="explore">Explore the map</a><button class="text-button" id="about-nav" data-i18n="how">How it works</button></nav>
+  <div class="header-actions"><button class="language-button" id="language" lang="ar">العربية</button><span class="country-label"><span class="flag">SA</span><span data-i18n="saudi">Saudi Arabia</span></span></div>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy"><div class="eyebrow"><span class="tiny-cross">✦</span><span data-i18n="eyebrow">YOUR NEIGHBORHOOD, A LITTLE CLOSER</span></div><h1 id="hero-title"><span data-i18n="hero1">Find Amazon Now.</span><br><span class="blue-text" data-i18n="hero2">Right around you.</span></h1><p data-i18n="intro">Find Amazon Now branches near you and explore coverage reported at real addresses.</p></div>
+    <aside class="hero-aside" aria-label="Dataset summary"><div class="stats"><div><strong id="branch-total">59</strong><span data-i18n="hubs">delivery hubs</span></div><div><strong id="sample-total">978</strong><span data-i18n="samples">address samples</span></div></div><div class="dataset-date"><span class="calendar-icon" aria-hidden="true"></span><span><span data-i18n="snapshot">Data snapshot</span> <b id="snapshot-date">11 Dec 2026</b></span></div></aside>
+  </section>
+
+  <section class="explorer" id="explorer" aria-label="Branch explorer and location checker">
+    <div class="explorer-toolbar"><div class="toolbar-title"><span class="map-icon" aria-hidden="true"></span><h2 data-i18n="explorer">The neighborhood explorer</h2></div><div class="toolbar-options"><span class="city-label" data-i18n="jumpCity">Jump to a city</span><div class="select-wrap"><select id="city-select" aria-label="Jump to a city"><option>Riyadh</option></select></div><button class="icon-button" id="map-fullscreen" aria-expanded="false" aria-label="Expand map" title="Expand map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div></div>
+    <div class="explorer-body">
+      <aside class="sidebar">
+        <div class="mode-switch" role="tablist" aria-label="Explorer mode"><button role="tab" aria-selected="true" aria-controls="browse-panel" id="browse-tab" class="active" data-i18n="browse">Find a branch</button><button role="tab" aria-selected="false" aria-controls="check-panel" id="check-tab" data-i18n="check">Check my location</button></div>
+        <div class="search-area"><label class="search-box" for="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search a district, city, or branch" autocomplete="off" aria-label="Search a district, city, or branch" aria-controls="search-results" aria-expanded="false"><kbd>/</kbd></label><div id="search-results" class="search-results" hidden></div></div>
+        <button class="location-button" id="locate"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg><span data-i18n="useLocation">Use my location</span></button>
+        <p class="map-hint" data-i18n="mapHint">Click the map, use GPS, or enter coordinates to check coverage.</p>
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <div id="location-summary" class="location-summary" hidden><span id="location-summary-text"></span><button id="clear-location" type="button" data-i18n="clearLocation">Clear location</button></div>
+        <section id="browse-panel" role="tabpanel" aria-labelledby="browse-tab"><div class="list-heading"><h3 id="list-title">Branches in Riyadh</h3><span id="list-count" class="count-pill">23</span></div><div id="branch-list" class="branch-list"><p class="loading" data-i18n="loading">Loading the neighborhood…</p></div></section>
+        <section id="check-panel" role="tabpanel" aria-labelledby="check-tab" hidden><div id="check-result" aria-live="polite"></div><details class="manual-entry"><summary data-i18n="manual">Enter coordinates instead</summary><form id="coordinate-form"><label><span data-i18n="latitude">Latitude</span><input id="latitude" type="number" step="any" min="-90" max="90" placeholder="24.792" required></label><label><span data-i18n="longitude">Longitude</span><input id="longitude" type="number" step="any" min="-180" max="180" placeholder="46.660" required></label><button type="submit" class="small-button" data-i18n="checkPoint">Check this point</button></form></details></section>
+        <div class="sidebar-foot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span data-i18n="localPrivacy">We don’t save your location. No Amazon login needed.</span></div>
+      </aside>
+      <div class="map-wrap"><div id="map" aria-label="Interactive map of Amazon Now delivery hubs"></div><div class="map-topline"><div class="map-city-pill"><span class="city-pill-icon" aria-hidden="true">⌖</span><span id="map-city">Riyadh</span><span class="pill-divider"></span><span id="map-city-count">23 hubs</span></div><label class="samples-toggle"><input type="checkbox" id="samples-toggle"><span class="toggle-track"></span><span data-i18n="showSamples">Coverage samples</span></label></div><div class="map-legend"><span><i class="legend-hub"></i><span data-i18n="hubLegend">Delivery hub</span></span><span><i class="legend-verified"></i><span data-i18n="sampleLegend">Served sample</span></span><span><i class="legend-unserved"></i><span data-i18n="historyLegend">Unserved sample</span></span><span id="radius-legend" hidden><i class="legend-radius"></i><span data-i18n="radiusLegend">5 km estimate</span></span></div><div class="map-instruction" id="map-instruction" data-i18n="mapInstruction">Your next discovery is a click away.</div><div id="map-error" class="map-error" hidden data-i18n="mapError">Map tiles are unavailable. Search and coordinate checks still work.</div></div>
+    </div>
+  </section>
+
+  <section class="trust-row"><div><span class="info-symbol">i</span><p><strong data-i18n="evidenceTitle">Address results come first.</strong> <span data-i18n="evidenceText">Branch distance is a guide, not a delivery boundary. Amazon can serve addresses beyond 5 km. Results for one sample do not describe an entire district.</span></p></div><button class="text-button" id="about-bottom" data-i18n="aboutData">About the data</button></section>
+  <footer><p>now nearby <span>·</span> <span data-i18n="footer">An independent project. Not affiliated with Amazon.</span></p><a href="https://www.amazon.sa/tez/browse?qcbrand=sAuWWBROaG" target="_blank" rel="noopener noreferrer" data-i18n="openAmazon">Open Amazon Now</a></footer>
+</main>
+
+<dialog id="about-dialog"><div class="dialog-header"><span class="eyebrow" data-i18n="aboutEyebrow">HOW COVERAGE WORKS</span><button class="icon-button close-dialog" aria-label="Close">×</button></div><h2 data-i18n="aboutTitle">Find a branch. Check your area.</h2><p data-i18n="aboutIntro">This independent guide uses 59 Amazon Now branch locations and 978 coverage samples. Sample outcomes are used as provided. This is not a live Amazon delivery API.</p><div class="about-grid"><div><b>57 / 978</b><span data-i18n="aboutVerified">samples additionally checked on 11 Dec 2026</span></div><div><b>921</b><span data-i18n="aboutHistory">other coverage samples in the dataset</span></div></div><h3 data-i18n="aboutMeaning">What the checker can tell you</h3><p data-i18n="aboutMeaningText">Selecting a sample shows its recorded address-level result, even when its branch is more than 5 km away. For other locations, the nearest sample within 1 km guides the estimate. A nearby served sample suggests availability; a nearby unserved sample calls for an exact-address check. Branch proximity is only a fallback estimate. There is no assumed 5 km delivery cutoff. Always confirm your own address in Amazon.</p><h3 data-i18n="aboutLocations">About hub locations</h3><p data-i18n="aboutLocationsText">Branch coordinates identify delivery hubs, not confirmed walk-in shops. Distances are straight-line distances, not road routes. Neighborhood labels are approximate. Check Amazon before ordering or visiting.</p><h3 data-i18n="aboutPrivacy">Your location</h3><p data-i18n="aboutPrivacyText">The checker runs in your browser. We do not save coordinates or request an Amazon login. Map tiles are loaded from OpenStreetMap, which receives normal map requests.</p><a class="small-button" href="https://www.amazon.sa/tez/browse?qcbrand=sAuWWBROaG" target="_blank" rel="noopener noreferrer" data-i18n="confirmAmazon">Confirm delivery in Amazon</a></dialog>
+<script src="assets/leaflet.js"></script><script src="logic.js?v=5"></script><script src="app.js?v=5"></script>
+</body>
+</html>
